@@ -25,6 +25,18 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from device makefile.
 $(call inherit-product, device/xiaomi/camellia/device.mk)
 
+# AudioFX declares android:persistent="true", so it is started at boot, never
+# cached and never reclaimed by lmkd -- it sat untouched through the six-minute
+# kill storm of 2026-09-03 while Gboard died four times. It is only ~29 MiB PSS
+# (the 101 MiB RSS figure double-counts pages shared with zygote), but on a
+# device that idles about 10 MiB above lmkd's kill threshold that is real, and
+# the equaliser is unused here.
+#
+# Like TARGET_SUPPORTS_OMX_SERVICE above, this has to be set before the inherit
+# chain reaches the makefile that reads it -- common_mobile_full.mk, pulled in
+# via common_full_phone.mk.
+TARGET_EXCLUDES_AUDIOFX := true
+
 # Inherit some common LineageOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 

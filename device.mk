@@ -293,6 +293,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init.recovery.mt6833.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6833.rc
 
+# The touchscreen drivers load from the ramdisk, before /vendor is mounted.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/camellia/proprietary/vendor/firmware/focaltech_ts_fw_tianma.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_ts_fw_tianma.bin \
+    vendor/xiaomi/camellia/proprietary/vendor/firmware/nt36672c_tm_01_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/nt36672c_tm_01_ts_fw.bin \
+    vendor/xiaomi/camellia/proprietary/vendor/firmware/nt36672c_tr_02_kn_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/nt36672c_tr_02_kn_ts_fw.bin \
+    vendor/xiaomi/camellia/proprietary/vendor/firmware/nt36672c_tr_02_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/nt36672c_tr_02_ts_fw.bin \
+    vendor/xiaomi/camellia/proprietary/vendor/firmware/nt36672d_tm_03_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/nt36672d_tm_03_ts_fw.bin
+
 # Runtime Resource (RRO) Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
 

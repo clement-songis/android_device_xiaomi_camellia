@@ -217,7 +217,6 @@ TARGET_KERNEL_CONFIG_EXT := \
     $(TARGET_KERNEL_SOURCE)/camellia/configs/mgk_64_k66.config \
     $(TARGET_KERNEL_SOURCE)/kernel_device_modules-6.6/kernel/configs/mt6833_overlay.config \
     $(TARGET_KERNEL_SOURCE)/kernel_device_modules-6.6/kernel/configs/sign.config \
-    $(TARGET_KERNEL_SOURCE)/kernel_device_modules-6.6/kernel/configs/userdebug.config \
     $(TARGET_KERNEL_SOURCE)/camellia/configs/camellia.config
 MERGE_ALL_KERNEL_CONFIGS_AT_ONCE := true
 TARGET_KERNEL_KCONFIG_EXT_PREFIX := $(TARGET_KERNEL_SOURCE)/kernel_device_modules-6.6

@@ -303,7 +303,6 @@ PRODUCT_PACKAGES += \
     SystemUIOverlayCamellia \
     TelephonyOverlayCamellia \
     TetheringConfigOverlayCamellia \
-    UpdaterOverlayCamellia \
     WifiOverlayCamellia
 
 # Sensors
